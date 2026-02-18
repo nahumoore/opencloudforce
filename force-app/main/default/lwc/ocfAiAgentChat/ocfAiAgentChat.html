@@ -44,7 +44,11 @@
                     <template for:each={visibleMessages} for:item="msg">
                         <div key={msg.id} class="message-wrapper">
                             <template if:true={msg.isToolExecution}>
-                                <c-ocf-ai-tool-execution message={msg}></c-ocf-ai-tool-execution>
+                                <c-ocf-ai-tool-execution
+                                    message={msg}
+                                    ontoolconfirm={handleToolConfirm}
+                                    ontooldeny={handleToolDeny}
+                                ></c-ocf-ai-tool-execution>
                             </template>
                             <template if:false={msg.isToolExecution}>
                                 <c-ocf-ai-chat-message message={msg}></c-ocf-ai-chat-message>

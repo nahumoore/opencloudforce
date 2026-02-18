@@ -14,6 +14,5 @@
     <tabs>OCF_Agent_Hub</tabs>
     <tabs>OCF_Agent__c</tabs>
     <tabs>OCF_Agent_Tool__c</tabs>
-    <tabs>standard-home</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

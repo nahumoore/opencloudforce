@@ -68,6 +68,16 @@ sf org assign permset --name AI_Agent_User --target-org my-org
 
 Or assign it manually via **Setup > Permission Sets > AI_Agent_User > Manage Assignments**.
 
+### 7. (Optional) Create a Demo Query Agent
+
+Run the provided anonymous Apex script to create a realistic demo agent and tool configuration:
+
+```bash
+sf apex run --file scripts/apex/create_demo_query_agent.apex --target-org my-org
+```
+
+This creates a **Sales Ops Assistant (Demo)** agent configured to use the `query_records` tool backed by `OCF_AIQueryRecords`.
+
 That's it. Open the **OCF Agent Studio** app from the App Launcher to get started.
 
 ---

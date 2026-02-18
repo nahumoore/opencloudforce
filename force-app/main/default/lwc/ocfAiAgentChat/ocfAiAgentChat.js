@@ -68,6 +68,7 @@ export default class AiAgentChat extends LightningElement {
     }
 
     abortController = null;
+    _currentToolExecMsgId = null; // Tracks the card waiting for user confirmation
 
     /**
      * Set chat view height based on actual top offset to account for Salesforce header
@@ -209,7 +210,6 @@ export default class AiAgentChat extends LightningElement {
         try {
             const tools = await getAgentTools({ agentId });
             this.agentTools = tools || [];
-            console.log('Loaded agent tools:', this.agentTools.length);
         } catch (error) {
             console.error('Error fetching agent tools:', error);
             this.agentTools = [];
@@ -248,7 +248,9 @@ export default class AiAgentChat extends LightningElement {
     }
 
     /**
-     * Execute tool calls and continue conversation
+     * Execute tool calls and continue conversation.
+     * If any tool has OCF_Requires_Confirmation__c = true the card pauses and
+     * waits for the user to click Accept or Deny before continuing.
      */
     async executeToolCalls() {
         if (!this.pendingToolCalls || this.pendingToolCalls.length === 0) {
@@ -257,8 +259,17 @@ export default class AiAgentChat extends LightningElement {
             return;
         }
 
-        // Add a visible tool execution card so the user can see what the agent is doing
+        // Check whether any pending tool requires explicit user confirmation
+        const needsConfirmation = this.pendingToolCalls.some(toolCall => {
+            const toolDef = this.agentTools.find(t =>
+                (t.OCF_Tool_Name__c || t.Name) === toolCall.function.name
+            );
+            return toolDef?.OCF_Requires_Confirmation__c === true;
+        });
+
+        // Add a visible tool execution card
         const toolExecMsgId = this.generateMessageId();
+        this._currentToolExecMsgId = toolExecMsgId;
         this.messages = [...this.messages, {
             id: toolExecMsgId,
             role: 'toolExecution',
@@ -267,13 +278,70 @@ export default class AiAgentChat extends LightningElement {
             streaming: false,
             isToolExecution: true,
             toolCalls: [...this.pendingToolCalls],
-            isExecuting: true
+            isExecuting: true,
+            requiresConfirmation: needsConfirmation
         }];
         this.scrollToBottom();
 
-        try {
-            console.log('Executing tool calls:', this.pendingToolCalls);
+        // If confirmation is needed, pause here — resume in handleToolConfirm / handleToolDeny
+        if (needsConfirmation) {
+            return;
+        }
 
+        // No confirmation required — execute immediately
+        await this._runToolExecution(toolExecMsgId);
+    }
+
+    /**
+     * Called when the user clicks "Accept" on a confirmation card.
+     */
+    async handleToolConfirm() {
+        const toolExecMsgId = this._currentToolExecMsgId;
+        if (!toolExecMsgId) return;
+
+        // Switch the card from "awaiting confirmation" to "executing" (shows dots)
+        this.messages = this.messages.map(msg =>
+            msg.id === toolExecMsgId ? { ...msg, requiresConfirmation: false } : msg
+        );
+
+        await this._runToolExecution(toolExecMsgId);
+    }
+
+    /**
+     * Called when the user clicks "Deny" on a confirmation card.
+     */
+    async handleToolDeny() {
+        const toolExecMsgId = this._currentToolExecMsgId;
+        this._currentToolExecMsgId = null;
+
+        // Mark the card as denied
+        this.messages = this.messages.map(msg =>
+            msg.id === toolExecMsgId
+                ? { ...msg, isExecuting: false, requiresConfirmation: false, wasDenied: true }
+                : msg
+        );
+
+        // Feed a "denied" result back to the LLM for every pending tool call
+        for (const toolCall of this.pendingToolCalls) {
+            this.addMessage('tool', JSON.stringify({ error: 'Tool execution was denied by the user' }), false, {
+                tool_call_id: toolCall.id,
+                name: toolCall.function.name,
+                hidden: true
+            });
+        }
+
+        this.pendingToolCalls = [];
+
+        // Let the LLM respond to the denial
+        await this.continueWithToolResults();
+    }
+
+    /**
+     * Internal: actually run all pending tool calls and feed results back to the LLM.
+     * Called either immediately (no confirmation) or after the user accepts.
+     */
+    async _runToolExecution(toolExecMsgId) {
+        try {
             // Execute all tool calls
             const toolResults = [];
             for (const toolCall of this.pendingToolCalls) {
@@ -287,42 +355,31 @@ export default class AiAgentChat extends LightningElement {
             }
 
             // Mark tool execution card as done
-            this.messages = this.messages.map(msg => {
-                if (msg.id === toolExecMsgId) {
-                    return { ...msg, isExecuting: false };
-                }
-                return msg;
-            });
+            this.messages = this.messages.map(msg =>
+                msg.id === toolExecMsgId ? { ...msg, isExecuting: false } : msg
+            );
 
             // Add tool results to conversation history (hidden from UI, only for LLM context)
             for (const toolResult of toolResults) {
-                console.log('[TOOL RESULT] Adding to history:', JSON.stringify({
-                    role: toolResult.role,
-                    tool_call_id: toolResult.tool_call_id,
-                    name: toolResult.name,
-                    contentLength: toolResult.content ? toolResult.content.length : 0
-                }));
                 this.addMessage('tool', toolResult.content, false, {
                     tool_call_id: toolResult.tool_call_id,
                     name: toolResult.name,
-                    hidden: true // Don't display tool messages in the UI
+                    hidden: true
                 });
             }
 
             // Clear pending tool calls
             this.pendingToolCalls = [];
+            this._currentToolExecMsgId = null;
 
             // Continue conversation with tool results
             await this.continueWithToolResults();
 
         } catch (error) {
             // Mark card as done even on error
-            this.messages = this.messages.map(msg => {
-                if (msg.id === toolExecMsgId) {
-                    return { ...msg, isExecuting: false };
-                }
-                return msg;
-            });
+            this.messages = this.messages.map(msg =>
+                msg.id === toolExecMsgId ? { ...msg, isExecuting: false } : msg
+            );
             console.error('Error executing tool calls:', error);
             this.handleError('Tool execution failed', error);
             this.isProcessing = false;
@@ -449,13 +506,6 @@ export default class AiAgentChat extends LightningElement {
             }
         }
 
-        console.log('[HISTORY] Built conversation history:', JSON.stringify(history.map(m => ({
-            role: m.role,
-            hasContent: !!m.content,
-            hasToolCalls: !!(m.tool_calls && m.tool_calls.length),
-            tool_call_id: m.tool_call_id,
-            name: m.name
-        })), null, 2));
         return history;
     }
 
@@ -526,7 +576,6 @@ export default class AiAgentChat extends LightningElement {
                 requestBody.tool_choice = 'auto'; // Let the model decide when to use tools
             }
 
-            console.log('[REQUEST] Sending to OCF_OpenRouter. Messages:', JSON.stringify(requestBody.messages, null, 2));
             const response = await fetch(this.apiEndpoint, {
                 method: 'POST',
                 headers: {
@@ -560,7 +609,6 @@ export default class AiAgentChat extends LightningElement {
 
         } catch (error) {
             if (error.name === 'AbortError') {
-                console.log('Request was cancelled');
             } else {
                 throw error;
             }
@@ -598,7 +646,6 @@ export default class AiAgentChat extends LightningElement {
 
                         // Skip [DONE] message
                         if (data === '[DONE]') {
-                            console.log('OCF_OpenRouter stream completed');
                             continue;
                         }
 
@@ -655,12 +702,7 @@ export default class AiAgentChat extends LightningElement {
             // Convert tool calls buffer to array
             if (Object.keys(toolCallsBuffer).length > 0) {
                 this.pendingToolCalls = Object.values(toolCallsBuffer);
-                console.log('Tool calls accumulated:', this.pendingToolCalls);
             }
-
-            // Log complete response
-            console.log('Complete OCF_OpenRouter response:', JSON.stringify(completeResponse, null, 2));
-            console.log('Total chunks received:', completeResponse.length);
 
         } finally {
             reader.releaseLock();
@@ -738,8 +780,19 @@ export default class AiAgentChat extends LightningElement {
         if (this.abortController) {
             this.abortController.abort();
             this.abortController = null;
-            this.isProcessing = false;
-            this.removeLastMessageIfStreaming();
+        }
+        this.isProcessing = false;
+        this.removeLastMessageIfStreaming();
+
+        // Also dismiss any confirmation card that is still waiting for user input
+        if (this._currentToolExecMsgId) {
+            this.messages = this.messages.map(msg =>
+                msg.id === this._currentToolExecMsgId
+                    ? { ...msg, isExecuting: false, requiresConfirmation: false }
+                    : msg
+            );
+            this._currentToolExecMsgId = null;
+            this.pendingToolCalls = [];
         }
     }
 
@@ -758,6 +811,8 @@ export default class AiAgentChat extends LightningElement {
         this.userInput = '';
         this.errorMessage = '';
         this.isProcessing = false;
+        this._currentToolExecMsgId = null;
+        this.pendingToolCalls = [];
 
         // Show success toast
         this.dispatchEvent(

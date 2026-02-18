@@ -1,54 +1,87 @@
 <template>
-    <div class="tool-execution-message">
-        <div class="tool-execution-body">
+    <div class="tool-wrapper">
+        <div class={toolCardClass}>
 
-            <!-- Header -->
-            <div class="tool-execution-header">
-                <div class="tool-header-icon">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <!-- Header — always visible, click to expand/collapse -->
+            <div class="tool-header" onclick={toggleExpanded} role="button" tabindex="0">
+                <div class="tool-icon">
+                    <lightning-icon icon-name="utility:apex" size="x-small" alternative-text="Tool Execution"></lightning-icon>
                 </div>
-                <span class="tool-execution-label">Tool Execution</span>
-                <div class="tool-status-area">
-                    <template if:true={message.isExecuting}>
+
+                <span class="tool-title">{toolHeaderLabel}</span>
+                <span class="tool-separator">·</span>
+                <span class="tool-name">{primaryToolName}</span>
+
+                <div class="tool-header-right">
+                    <!-- Awaiting confirmation: Accept / Deny buttons -->
+                    <template if:true={showConfirmation}>
+                        <button class="confirm-button" onclick={handleConfirm}>
+                            <lightning-icon icon-name="utility:check" size="x-small" alternative-text="Accept"></lightning-icon>
+                            <span>Accept</span>
+                        </button>
+                        <button class="deny-button" onclick={handleDeny}>
+                            <lightning-icon icon-name="utility:close" size="x-small" alternative-text="Deny"></lightning-icon>
+                            <span>Deny</span>
+                        </button>
+                    </template>
+
+                    <!-- Executing dots (running after confirmation or without confirmation) -->
+                    <template if:true={showExecuting}>
                         <div class="executing-indicator">
                             <span class="dot"></span>
                             <span class="dot"></span>
                             <span class="dot"></span>
                         </div>
                     </template>
-                    <template if:false={message.isExecuting}>
-                        <div class="done-indicator">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <polyline points="22,4 12,14.01 9,11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
+
+                    <!-- Done checkmark -->
+                    <template if:true={showDone}>
+                        <div class="done-icon">
+                            <lightning-icon icon-name="utility:check" size="x-small" alternative-text="Done"></lightning-icon>
+                        </div>
+                    </template>
+
+                    <!-- Denied icon -->
+                    <template if:true={showDenied}>
+                        <div class="denied-icon">
+                            <lightning-icon icon-name="utility:close" size="x-small" alternative-text="Denied"></lightning-icon>
+                        </div>
+                    </template>
+
+                    <!-- Chevron — hidden while confirmation is pending -->
+                    <template if:false={showConfirmation}>
+                        <div class={chevronClass}>
+                            <lightning-icon icon-name="utility:chevrondown" size="x-small" alternative-text="Toggle"></lightning-icon>
                         </div>
                     </template>
                 </div>
             </div>
 
-            <!-- Divider -->
-            <div class="tool-divider"></div>
-
-            <!-- Tool Calls List -->
-            <div class="tool-calls-list">
-                <template for:each={toolCallsList} for:item="tc">
-                    <div key={tc.id} class="tool-call-item">
-                        <div class="tool-call-name">
-                            <div class="tool-call-dot"></div>
-                            <code class="tool-call-code">{tc.name}</code>
+            <!-- Expandable detail panel -->
+            <template if:true={isExpanded}>
+                <div class="tool-content">
+                    <!-- Confirmation prompt -->
+                    <template if:true={showConfirmation}>
+                        <div class="confirmation-prompt">
+                            <lightning-icon icon-name="utility:warning" size="x-small" alternative-text="Warning"></lightning-icon>
+                            <span>Review the parameters below, then click <strong>Accept</strong> to run or <strong>Deny</strong> to cancel.</span>
                         </div>
-                        <template if:true={tc.hasArgs}>
-                            <pre class="tool-call-args">{tc.formattedArgs}</pre>
-                        </template>
-                    </div>
-                </template>
-            </div>
+                    </template>
 
-            <!-- Timestamp -->
-            <div class="tool-execution-meta">{formattedTimestamp}</div>
+                    <template for:each={toolCallsList} for:item="tc">
+                        <div key={tc.id} class="tool-call-item">
+                            <div class="tool-call-name">
+                                <span class="tool-call-dot"></span>
+                                <code class="tool-call-code">{tc.name}</code>
+                            </div>
+                            <template if:true={tc.hasArgs}>
+                                <pre class="tool-call-args">{tc.formattedArgs}</pre>
+                            </template>
+                        </div>
+                    </template>
+                    <div class="tool-meta">{formattedTimestamp}</div>
+                </div>
+            </template>
 
         </div>
     </div>
