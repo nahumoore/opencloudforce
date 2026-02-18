@@ -88,9 +88,9 @@ That's it. Open the **OCF Agent Studio** app from the App Launcher to get starte
 
 Represents an AI agent with its model configuration and behavior settings. Each agent appears as a card in the Agent Hub.
 
-| Field                       | Type         | Description                                                                        |
-| --------------------------- | ------------ | ---------------------------------------------------------------------------------- |
-| `Name`                      | Text         | Display name of the agent                                                          |
+| Field                           | Type         | Description                                                                        |
+| ------------------------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `Name`                          | Text         | Display name of the agent                                                          |
 | `OCF_Description__c`            | Text         | Short description shown in the agent selection card                                |
 | `OCF_OpenRouter_Model__c`       | Text         | OpenRouter model ID (e.g. `anthropic/claude-3.5-sonnet`, `mistralai/ministral-8b`) |
 | `OCF_Temperature__c`            | Number (0–2) | Controls response creativity. Lower = more deterministic                           |
@@ -110,9 +110,9 @@ Represents an AI agent with its model configuration and behavior settings. Each 
 
 Represents a callable tool available to an agent. Tools let the LLM take actions in Salesforce — querying data, updating records, running automations, or calling external services. Each tool is linked to a parent `Agent__c` record.
 
-| Field                      | Type      | Description                                                              |
-| -------------------------- | --------- | ------------------------------------------------------------------------ |
-| `Name`                     | Text      | Display name of the tool                                                 |
+| Field                          | Type      | Description                                                              |
+| ------------------------------ | --------- | ------------------------------------------------------------------------ |
+| `Name`                         | Text      | Display name of the tool                                                 |
 | `OCF_Tool_Name__c`             | Text      | Technical name the LLM uses when calling the tool (e.g. `query_records`) |
 | `OCF_Description__c`           | Long Text | Explains to the LLM what the tool does and when to use it                |
 | `OCF_Action_Type__c`           | Picklist  | Execution method: `Flow` or `Apex`                                       |
@@ -137,26 +137,3 @@ Accepted parameters:
 | `whereClause` | No       | WHERE condition (without the `WHERE` keyword)     |
 | `orderBy`     | No       | ORDER BY clause                                   |
 | `limitCount`  | No       | Number of records to return (default 10, max 100) |
-
----
-
-## Architecture
-
-```
-User → agentHub (LWC) → aiAgentChat (LWC)
-                              │
-                    ┌─────────┴──────────┐
-                    │                    │
-              OpenRouter API       AgentController (Apex)
-              (LLM inference)      (agent config + tools)
-                    │                    │
-              Tool call?          AgentToolExecutor (Apex)
-                    │                    │
-                    └──────────┬─────────┘
-                               │
-                     Flow  or  Apex class
-```
-
-- **LWC layer** handles the UI, streaming, and tool orchestration
-- **Apex layer** provides agent configuration, tool execution routing, and SOQL access
-- **OpenRouter** provides LLM inference across dozens of models via a single API
