@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Timeout_Range</fullName>
+    <active>true</active>
+    <description>Ensure timeout is between 1 and 120 seconds</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Timeout_Seconds__c)), OR(Timeout_Seconds__c &lt; 1, Timeout_Seconds__c &gt; 120))</errorConditionFormula>
+    <errorDisplayField>Timeout_Seconds__c</errorDisplayField>
+    <errorMessage>Timeout must be between 1 and 120 seconds</errorMessage>
+</ValidationRule>

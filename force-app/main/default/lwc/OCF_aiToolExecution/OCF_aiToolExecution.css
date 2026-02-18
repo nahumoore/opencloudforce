@@ -1,0 +1,153 @@
+/* Tool Execution Message Container — left-aligned like assistant messages */
+.tool-execution-message {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Body */
+.tool-execution-body {
+    background: #f4f0ff;
+    border: 1px solid #c4b5fd;
+    border-left: 3px solid #7c3aed;
+    border-radius: 0 0.25rem 0.25rem 0.25rem;
+    padding: 0.625rem 0.75rem;
+    max-width: 70%;
+    box-shadow: 0 1px 2px 0 rgba(124, 58, 237, 0.06);
+}
+
+/* Header */
+.tool-execution-header {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.tool-header-icon {
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tool-execution-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #7c3aed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex: 1;
+}
+
+/* Status area */
+.tool-status-area {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Executing animation — reuses the same pulse pattern as the chat streaming dots */
+.executing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.executing-indicator .dot {
+    width: 0.3125rem;
+    height: 0.3125rem;
+    background-color: #7c3aed;
+    border-radius: 50%;
+    animation: toolPulse 1.4s infinite ease-in-out both;
+}
+
+.executing-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+.executing-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+
+/* Done indicator */
+.done-indicator {
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+}
+
+/* Divider */
+.tool-divider {
+    height: 1px;
+    background: #ddd6fe;
+    margin: 0.5rem 0;
+}
+
+/* Tool calls list */
+.tool-calls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Individual tool call */
+.tool-call-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tool-call-name {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.tool-call-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+}
+
+.tool-call-code {
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #5b21b6;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Arguments pre block */
+.tool-call-args {
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: #4c1d95;
+    background: #ede9fe;
+    border: 1px solid #ddd6fe;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.5rem;
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: auto;
+}
+
+/* Timestamp */
+.tool-execution-meta {
+    font-size: 0.6875rem;
+    color: #a78bfa;
+    margin-top: 0.375rem;
+    text-align: right;
+    font-weight: 400;
+}
+
+/* Animation */
+@keyframes toolPulse {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>OCF_OpenRouter_API_Key</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>OCF_OpenRouter API Key</shortDescription>
+        <value>YOUR-API-KEY</value>
+    </labels>
+    <labels>
+        <fullName>OCF_OpenRouter_API_Endpoint</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OCF_OpenRouter API Endpoint</shortDescription>
+        <value>https://openrouter.ai/api/v1/chat/completions</value>
+    </labels>
+</CustomLabels>

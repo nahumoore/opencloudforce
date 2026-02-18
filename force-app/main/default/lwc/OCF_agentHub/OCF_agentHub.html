@@ -1,0 +1,70 @@
+<template>
+    <div class="agent-hub-container">
+        <!-- Agent Selection View -->
+        <template if:true={isSelectingAgent}>
+            <div class="hub-view">
+                <!-- Animated Background -->
+                <div class="background-gradient"></div>
+                <div class="background-grain"></div>
+
+                <!-- Header -->
+                <div class="hub-header">
+                    <h1 class="hub-title">Select Your AI Agent</h1>
+                    <p class="hub-subtitle">Choose an intelligent agent to assist you</p>
+                </div>
+
+                <!-- Loading State -->
+                <template if:true={isLoading}>
+                    <div class="loading-container">
+                        <div class="loading-spinner">
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                        </div>
+                        <p class="loading-text">Loading agents...</p>
+                    </div>
+                </template>
+
+                <!-- Agent Grid -->
+                <template if:true={hasAgents}>
+                    <template if:false={isLoading}>
+                        <div class="agents-grid">
+                            <template for:each={agents} for:item="agent" for:index="index">
+                                <c-o-c-f_agent-card
+                                    key={agent.Id}
+                                    agent={agent}
+                                    card-index={index}
+                                    onagentselect={handleAgentSelect}>
+                                </c-o-c-f_agent-card>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+
+                <!-- Empty State -->
+                <template if:false={hasAgents}>
+                    <template if:false={isLoading}>
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                    <circle cx="40" cy="40" r="38" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <path d="M25 40h30M40 25v30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h2 class="empty-title">No Active Agents</h2>
+                            <p class="empty-message">There are no active agents available at this time.<br/>Please contact your administrator.</p>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </template>
+
+        <!-- Chat View -->
+        <template if:true={isInChat}>
+            <c-o-c-f_ai-agent-chat
+                agent={selectedAgent}
+                onbacktohub={handleBackToHub}>
+            </c-o-c-f_ai-agent-chat>
+        </template>
+    </div>
+</template>

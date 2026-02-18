@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OCF_Agent__c</fullName>
+    <description>Parent agent this tool belongs to</description>
+    <externalId>false</externalId>
+    <label>Agent</label>
+    <referenceTo>OCF_Agent__c</referenceTo>
+    <relationshipLabel>Agent Tools</relationshipLabel>
+    <relationshipName>Agent_Tools</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

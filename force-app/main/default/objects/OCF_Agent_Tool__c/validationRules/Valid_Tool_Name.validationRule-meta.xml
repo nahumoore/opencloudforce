@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Tool_Name</fullName>
+    <active>true</active>
+    <description>Ensure Tool Name uses only lowercase letters, numbers, and underscores</description>
+    <errorConditionFormula>NOT(REGEX(Tool_Name__c, &quot;^[a-z0-9_]+$&quot;))</errorConditionFormula>
+    <errorDisplayField>Tool_Name__c</errorDisplayField>
+    <errorMessage>Tool Name must contain only lowercase letters, numbers, and underscores</errorMessage>
+</ValidationRule>

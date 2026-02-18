@@ -1,0 +1,90 @@
+/* ── Container ────────────────────────────────────────────────────────────── */
+:host {
+    display: block;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+.empty-state {
+    background: var(--lwc-colorBackgroundAlt, #f3f3f3);
+    border: 2px dashed var(--lwc-colorBorder, #dddbda);
+    border-radius: 0.5rem;
+    color: var(--lwc-colorTextWeak, #706e6b);
+}
+
+/* ── Column headers ───────────────────────────────────────────────────────── */
+.col-headers {
+    padding: 0 0.25rem;
+}
+
+.col-headers .slds-text-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lwc-colorTextWeak, #706e6b);
+}
+
+/* ── Property rows ────────────────────────────────────────────────────────── */
+.property-row {
+    background: var(--lwc-colorBackgroundAlt, #f9f9f9);
+    border: 1px solid var(--lwc-colorBorder, #dddbda);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.5rem 0.25rem;
+    transition: box-shadow 0.15s ease;
+}
+
+.property-row:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Required checkbox alignment ─────────────────────────────────────────── */
+.required-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.25rem;
+}
+
+/* ── Delete button ────────────────────────────────────────────────────────── */
+.delete-btn {
+    color: var(--lwc-colorTextError, #c23934);
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+}
+
+/* ── Extras row (type-specific options) ───────────────────────────────────── */
+.extras-row {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    border-top: 1px dashed var(--lwc-colorBorder, #dddbda);
+}
+
+/* ── JSON preview ─────────────────────────────────────────────────────────── */
+.preview-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lwc-colorTextWeak, #706e6b);
+}
+
+.json-preview-code {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+/* ── Raw JSON textarea ────────────────────────────────────────────────────── */
+.raw-json-area {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}

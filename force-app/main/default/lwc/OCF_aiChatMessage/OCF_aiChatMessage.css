@@ -1,0 +1,248 @@
+/* Message Container */
+.slds-chat-message {
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+/* Outbound (User) Messages - Right aligned */
+.slds-chat-message--outbound {
+    justify-content: flex-end;
+}
+
+.slds-chat-message--outbound .slds-chat-message__body {
+    background: #ecf9ff;
+    border: 1px solid #1589ee;
+    border-radius: 0.25rem 0.25rem 0 0.25rem;
+    color: #080707;
+    max-width: 70%;
+}
+
+/* Inbound (Assistant) Messages - Left aligned */
+.slds-chat-message--inbound {
+    justify-content: flex-start;
+}
+
+.slds-chat-message--inbound .slds-chat-message__body {
+    background: #fff;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem 0.25rem 0.25rem 0;
+    color: #080707;
+    max-width: 70%;
+    width: 50rem;
+}
+
+/* Message Body */
+.slds-chat-message__body {
+    padding: 0.75rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Message Text */
+.slds-chat-message__text {
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+.slds-chat-message--inbound .slds-chat-message__text {
+    max-width: unset;
+}
+
+.slds-text-longform {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: #080707;
+}
+
+/* Message Metadata (Timestamp) */
+.slds-chat-message__meta {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.5rem;
+    font-weight: 400;
+}
+
+/* Streaming Indicator */
+.streaming-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.streaming-indicator .dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: #1589ee;
+    border-radius: 50%;
+    animation: pulse 1.4s infinite ease-in-out both;
+}
+
+.streaming-indicator .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.streaming-indicator .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+/* Markdown Styling */
+.slds-text-longform h1,
+.slds-text-longform h2,
+.slds-text-longform h3,
+.slds-text-longform h4,
+.slds-text-longform h5,
+.slds-text-longform h6 {
+    font-weight: 700;
+    color: #080707;
+    margin: 1rem 0 0.5rem 0;
+    line-height: 1.25;
+}
+
+.slds-text-longform h1 {
+    font-size: 1.5rem;
+}
+
+.slds-text-longform h2 {
+    font-size: 1.25rem;
+}
+
+.slds-text-longform h3 {
+    font-size: 1.125rem;
+}
+
+.slds-text-longform h4,
+.slds-text-longform h5,
+.slds-text-longform h6 {
+    font-size: 1rem;
+}
+
+.slds-text-longform p {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+}
+
+/* Code Styling */
+.slds-text-longform code {
+    background-color: #f3f2f2;
+    border: 1px solid #dddbda;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: #080707;
+}
+
+.slds-text-longform pre {
+    background-color: #f3f2f2;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    margin: 0.75rem 0;
+    overflow-x: auto;
+}
+
+.slds-text-longform pre code {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* Lists */
+.slds-text-longform ul,
+.slds-text-longform ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.slds-text-longform li {
+    margin: 0.25rem 0;
+    line-height: 1.5;
+}
+
+.slds-text-longform ul {
+    list-style-type: disc;
+}
+
+.slds-text-longform ol {
+    list-style-type: decimal;
+}
+
+/* Tables */
+.slds-text-longform .markdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.8125rem;
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.slds-text-longform .markdown-table th,
+.slds-text-longform .markdown-table td {
+    border: 1px solid #dddbda;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.slds-text-longform .markdown-table th {
+    background-color: #f3f2f2;
+    font-weight: 700;
+    color: #080707;
+}
+
+/* Blockquotes */
+.slds-text-longform blockquote {
+    border-left: 0.25rem solid #dddbda;
+    padding-left: 0.75rem;
+    margin: 0.75rem 0;
+    font-style: italic;
+    color: #706e6b;
+}
+
+/* Horizontal Rules */
+.slds-text-longform hr {
+    border: none;
+    border-top: 1px solid #dddbda;
+    margin: 1rem 0;
+}
+
+/* Links */
+.slds-text-longform a {
+    color: #0176d3;
+    text-decoration: none;
+    transition: all 0.1s ease;
+}
+
+.slds-text-longform a:hover {
+    color: #014486;
+    text-decoration: underline;
+}
+
+/* Text Formatting */
+.slds-text-longform strong {
+    font-weight: 700;
+}
+
+.slds-text-longform em {
+    font-style: italic;
+}
+
+.slds-text-longform del {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

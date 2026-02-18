@@ -1,0 +1,24 @@
+<template>
+    <div class={messageClass}>
+        <div class="slds-chat-message__body">
+            <!-- Message Content -->
+            <div class="slds-chat-message__text">
+                <div class="slds-text-longform" lwc:dom="manual"></div>
+            </div>
+
+            <!-- Timestamp -->
+            <div class="slds-chat-message__meta" aria-label="Message metadata">
+                {formattedTimestamp}
+            </div>
+
+            <!-- Streaming Indicator (only shown while streaming) -->
+            <template if:true={message.streaming}>
+                <div class="streaming-indicator">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

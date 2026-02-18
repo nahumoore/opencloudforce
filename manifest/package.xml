@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Lightning Web Components -->
+    <types>
+        <members>OCF_agentCard</members>
+        <members>OCF_agentHub</members>
+        <members>OCF_agentToolSchemaEditor</members>
+        <members>OCF_aiAgentChat</members>
+        <members>OCF_aiChatMessage</members>
+        <members>OCF_aiToolExecution</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <!-- Apex Classes -->
+    <types>
+        <members>OCF_AgentController</members>
+        <members>OCF_AgentToolCallable</members>
+        <members>OCF_AgentToolExecutor</members>
+        <members>OCF_AIQueryRecords</members>
+        <name>ApexClass</name>
+    </types>
+
+    <!-- Custom Objects -->
+    <types>
+        <members>OCF_Agent__c</members>
+        <members>OCF_Agent_Tool__c</members>
+        <name>CustomObject</name>
+    </types>
+
+    <!-- Layouts -->
+    <types>
+        <members>OCF_Agent__c-Agent Layout</members>
+        <members>OCF_Agent_Tool__c-Agent Tool Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <!-- List Views -->
+    <types>
+        <members>OCF_Agent__c.All_Agents</members>
+        <members>OCF_Agent__c.Active_Agents</members>
+        <members>OCF_Agent_Tool__c.All_Tools</members>
+        <members>OCF_Agent_Tool__c.Active_Tools</members>
+        <name>ListView</name>
+    </types>
+
+    <!-- Remote Site Settings -->
+    <types>
+        <members>OCF_OpenRouter_API</members>
+        <name>RemoteSiteSetting</name>
+    </types>
+
+    <!-- CSP Trusted Sites -->
+    <types>
+        <members>OCF_OpenRouter</members>
+        <name>CspTrustedSite</name>
+    </types>
+
+    <!-- Custom Labels -->
+    <types>
+        <members>OCF_OpenRouter_API_Endpoint</members>
+        <members>OCF_OpenRouter_API_Key</members>
+        <name>CustomLabel</name>
+    </types>
+
+    <!-- Custom Tabs -->
+    <types>
+        <members>OCF_Agent__c</members>
+        <members>OCF_Agent_Tool__c</members>
+        <members>OCF_Agent_Hub</members>
+        <name>CustomTab</name>
+    </types>
+
+    <!-- Custom Applications -->
+    <types>
+        <members>OCF_AI_Agent_Hub</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <!-- Permission Sets -->
+    <types>
+        <members>OCF_AI_Agent_User</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <!-- FlexiPages -->
+    <types>
+        <members>OCF_Agent_Hub_Page</members>
+        <members>OCF_Agent_Tool_Record_Page</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <version>62.0</version>
+</Package>
