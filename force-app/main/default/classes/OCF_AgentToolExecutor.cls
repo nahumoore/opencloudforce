@@ -16,7 +16,7 @@ public with sharing class OCF_AgentToolExecutor {
             // Fetch the tool configuration
             OCF_Agent_Tool__c tool = getToolById(toolId);
 
-            if (!tool.Is_Active__c) {
+            if (!tool.OCF_Is_Active__c) {
                 throw new ToolExecutionException('Tool is not active');
             }
 
@@ -25,12 +25,12 @@ public with sharing class OCF_AgentToolExecutor {
 
             // Execute based on action type
             Object result;
-            if (tool.Action_Type__c == 'Flow') {
+            if (tool.OCF_Action_Type__c == 'Flow') {
                 result = executeFlow(tool, parameters);
-            } else if (tool.Action_Type__c == 'Apex') {
+            } else if (tool.OCF_Action_Type__c == 'Apex') {
                 result = executeApex(tool, parameters);
             } else {
-                throw new ToolExecutionException('Unsupported action type: ' + tool.Action_Type__c);
+                throw new ToolExecutionException('Unsupported action type: ' + tool.OCF_Action_Type__c);
             }
 
             // Return result as JSON
@@ -46,10 +46,10 @@ public with sharing class OCF_AgentToolExecutor {
      */
     private static OCF_Agent_Tool__c getToolById(Id toolId) {
         List<OCF_Agent_Tool__c> tools = [
-            SELECT Id, Name, Tool_Name__c, Description__c,
-                   Action_Type__c, Action_Name__c,
-                   Parameters_Schema__c, Return_Schema__c,
-                   Is_Active__c, Requires_Confirmation__c, Timeout_Seconds__c
+            SELECT Id, Name, OCF_Tool_Name__c, OCF_Description__c,
+                   OCF_Action_Type__c, OCF_Action_Name__c,
+                   OCF_Parameters_Schema__c, OCF_Return_Schema__c,
+                   OCF_Is_Active__c, OCF_Requires_Confirmation__c, OCF_Timeout_Seconds__c
             FROM OCF_Agent_Tool__c
             WHERE Id = :toolId
             LIMIT 1
@@ -81,7 +81,7 @@ public with sharing class OCF_AgentToolExecutor {
      * Execute a Flow-based tool
      */
     private static Object executeFlow(OCF_Agent_Tool__c tool, Map<String, Object> parameters) {
-        String flowApiName = tool.Action_Name__c;
+        String flowApiName = tool.OCF_Action_Name__c;
 
         if (String.isBlank(flowApiName)) {
             throw new ToolExecutionException('Flow API name is required');
@@ -123,7 +123,7 @@ public with sharing class OCF_AgentToolExecutor {
      * The Apex class must implement OCF_AgentToolCallable interface
      */
     private static Object executeApex(OCF_Agent_Tool__c tool, Map<String, Object> parameters) {
-        String apexClassName = tool.Action_Name__c;
+        String apexClassName = tool.OCF_Action_Name__c;
 
         if (String.isBlank(apexClassName)) {
             throw new ToolExecutionException('Apex class name is required');

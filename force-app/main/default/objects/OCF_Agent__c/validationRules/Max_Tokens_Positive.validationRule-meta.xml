@@ -3,7 +3,7 @@
     <fullName>Max_Tokens_Positive</fullName>
     <active>true</active>
     <description>Ensure Max Tokens is a positive number</description>
-    <errorConditionFormula>AND(NOT(ISBLANK(Max_Tokens__c)), Max_Tokens__c &lt; 1)</errorConditionFormula>
-    <errorDisplayField>Max_Tokens__c</errorDisplayField>
+    <errorConditionFormula>AND(NOT(ISBLANK(OCF_Max_Tokens__c)), OCF_Max_Tokens__c &lt; 1)</errorConditionFormula>
+    <errorDisplayField>OCF_Max_Tokens__c</errorDisplayField>
     <errorMessage>Max Tokens must be at least 1</errorMessage>
 </ValidationRule>

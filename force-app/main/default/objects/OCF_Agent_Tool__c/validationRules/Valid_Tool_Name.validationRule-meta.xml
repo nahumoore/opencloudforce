@@ -3,7 +3,7 @@
     <fullName>Valid_Tool_Name</fullName>
     <active>true</active>
     <description>Ensure Tool Name uses only lowercase letters, numbers, and underscores</description>
-    <errorConditionFormula>NOT(REGEX(Tool_Name__c, &quot;^[a-z0-9_]+$&quot;))</errorConditionFormula>
-    <errorDisplayField>Tool_Name__c</errorDisplayField>
+    <errorConditionFormula>NOT(REGEX(OCF_Tool_Name__c, &quot;^[a-z0-9_]+$&quot;))</errorConditionFormula>
+    <errorDisplayField>OCF_Tool_Name__c</errorDisplayField>
     <errorMessage>Tool Name must contain only lowercase letters, numbers, and underscores</errorMessage>
 </ValidationRule>

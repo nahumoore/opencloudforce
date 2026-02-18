@@ -3,7 +3,7 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentName>c:OCF_agentHub</componentName>
+                <componentName>c:ocfAgentHub</componentName>
                 <identifier>c_agentHub</identifier>
             </componentInstance>
         </itemInstances>

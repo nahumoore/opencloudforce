@@ -50,14 +50,13 @@ This deploys all components defined in `manifest/package.xml`:
 - Custom objects: `Agent__c`, `Agent_Tool__c`
 - App, tabs, permission set, remote site settings, and CSP trusted sites
 
-### 5. Set Your API Key and Endpoint
+### 5. Set Your API Key
 
-After deployment, update the two Custom Labels in **Setup > Custom Labels**:
+After deployment, update the Custom Label in **Setup > Custom Labels**:
 
-| Label                     | Value                                           |
-| ------------------------- | ----------------------------------------------- |
-| `OpenRouter_API_Key`      | Your OpenRouter API key                         |
-| `OpenRouter_API_Endpoint` | `https://openrouter.ai/api/v1/chat/completions` |
+| Label                | Value                   |
+| -------------------- | ----------------------- |
+| `OpenRouter_API_Key` | Your OpenRouter API key |
 
 ### 6. Assign the Permission Set
 
@@ -69,7 +68,7 @@ sf org assign permset --name AI_Agent_User --target-org my-org
 
 Or assign it manually via **Setup > Permission Sets > AI_Agent_User > Manage Assignments**.
 
-That's it. Open the **AI Agent Hub** app from the App Launcher to get started.
+That's it. Open the **OCF Agent Studio** app from the App Launcher to get started.
 
 ---
 
@@ -82,18 +81,18 @@ Represents an AI agent with its model configuration and behavior settings. Each 
 | Field                       | Type         | Description                                                                        |
 | --------------------------- | ------------ | ---------------------------------------------------------------------------------- |
 | `Name`                      | Text         | Display name of the agent                                                          |
-| `Description__c`            | Text         | Short description shown in the agent selection card                                |
-| `OpenRouter_Model__c`       | Text         | OpenRouter model ID (e.g. `anthropic/claude-3.5-sonnet`, `mistralai/ministral-8b`) |
-| `Temperature__c`            | Number (0–2) | Controls response creativity. Lower = more deterministic                           |
-| `Max_Tokens__c`             | Number       | Maximum tokens in each response                                                    |
-| `Top_P__c`                  | Number       | Nucleus sampling parameter                                                         |
-| `Frequency_Penalty__c`      | Number       | Reduces repetition of recently used tokens                                         |
-| `Presence_Penalty__c`       | Number       | Encourages the model to introduce new topics                                       |
-| `Custom_Instructions__c`    | Long Text    | System prompt injected at the start of every conversation                          |
-| `Enable_Tools__c`           | Checkbox     | When checked, the agent can call configured tools                                  |
-| `Max_Conversation_Turns__c` | Number       | How many previous messages to include in each API request                          |
-| `Is_Active__c`              | Checkbox     | Controls whether the agent appears in the hub                                      |
-| `External_ID__c`            | Text         | Optional external system identifier                                                |
+| `OCF_Description__c`            | Text         | Short description shown in the agent selection card                                |
+| `OCF_OpenRouter_Model__c`       | Text         | OpenRouter model ID (e.g. `anthropic/claude-3.5-sonnet`, `mistralai/ministral-8b`) |
+| `OCF_Temperature__c`            | Number (0–2) | Controls response creativity. Lower = more deterministic                           |
+| `OCF_Max_Tokens__c`             | Number       | Maximum tokens in each response                                                    |
+| `OCF_Top_P__c`                  | Number       | Nucleus sampling parameter                                                         |
+| `OCF_Frequency_Penalty__c`      | Number       | Reduces repetition of recently used tokens                                         |
+| `OCF_Presence_Penalty__c`       | Number       | Encourages the model to introduce new topics                                       |
+| `OCF_Custom_Instructions__c`    | Long Text    | System prompt injected at the start of every conversation                          |
+| `OCF_Enable_Tools__c`           | Checkbox     | When checked, the agent can call configured tools                                  |
+| `OCF_Max_Conversation_Turns__c` | Number       | How many previous messages to include in each API request                          |
+| `OCF_Is_Active__c`              | Checkbox     | Controls whether the agent appears in the hub                                      |
+| `OCF_External_ID__c`            | Text         | Optional external system identifier                                                |
 
 ---
 
@@ -104,20 +103,20 @@ Represents a callable tool available to an agent. Tools let the LLM take actions
 | Field                      | Type      | Description                                                              |
 | -------------------------- | --------- | ------------------------------------------------------------------------ |
 | `Name`                     | Text      | Display name of the tool                                                 |
-| `Tool_Name__c`             | Text      | Technical name the LLM uses when calling the tool (e.g. `query_records`) |
-| `Description__c`           | Long Text | Explains to the LLM what the tool does and when to use it                |
-| `Action_Type__c`           | Picklist  | Execution method: `Flow` or `Apex`                                       |
-| `Action_Name__c`           | Text      | Flow API name or Apex class name to invoke                               |
-| `Parameters_Schema__c`     | Long Text | JSON Schema describing the tool's input parameters (used by the LLM)     |
-| `Return_Schema__c`         | Long Text | JSON Schema describing the tool's output (used by the LLM)               |
-| `Is_Active__c`             | Checkbox  | Controls whether the tool is available to the agent                      |
-| `Requires_Confirmation__c` | Checkbox  | If checked, user confirmation is required before the tool runs           |
-| `Timeout_Seconds__c`       | Number    | Maximum execution time for the tool                                      |
-| `External_ID__c`           | Text      | Optional external system identifier                                      |
+| `OCF_Tool_Name__c`             | Text      | Technical name the LLM uses when calling the tool (e.g. `query_records`) |
+| `OCF_Description__c`           | Long Text | Explains to the LLM what the tool does and when to use it                |
+| `OCF_Action_Type__c`           | Picklist  | Execution method: `Flow` or `Apex`                                       |
+| `OCF_Action_Name__c`           | Text      | Flow API name or Apex class name to invoke                               |
+| `OCF_Parameters_Schema__c`     | Long Text | JSON Schema describing the tool's input parameters (used by the LLM)     |
+| `OCF_Return_Schema__c`         | Long Text | JSON Schema describing the tool's output (used by the LLM)               |
+| `OCF_Is_Active__c`             | Checkbox  | Controls whether the tool is available to the agent                      |
+| `OCF_Requires_Confirmation__c` | Checkbox  | If checked, user confirmation is required before the tool runs           |
+| `OCF_Timeout_Seconds__c`       | Number    | Maximum execution time for the tool                                      |
+| `OCF_External_ID__c`           | Text      | Optional external system identifier                                      |
 
 #### Built-in Tool: `AIQueryRecords`
 
-Opencloudforce ships with one ready-to-use Apex tool: `AIQueryRecords`. Set `Action_Type__c = Apex` and `Action_Name__c = AIQueryRecords` on any tool record to let agents dynamically query any Salesforce object by SOQL.
+Opencloudforce ships with one ready-to-use Apex tool: `AIQueryRecords`. Set `OCF_Action_Type__c = Apex` and `OCF_Action_Name__c = AIQueryRecords` on any tool record to let agents dynamically query any Salesforce object by SOQL.
 
 Accepted parameters:
 

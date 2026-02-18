@@ -2,14 +2,14 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Active_Agents</fullName>
     <columns>NAME</columns>
-    <columns>Description__c</columns>
-    <columns>OpenRouter_Model__c</columns>
-    <columns>Temperature__c</columns>
-    <columns>Enable_Tools__c</columns>
+    <columns>OCF_Description__c</columns>
+    <columns>OCF_OpenRouter_Model__c</columns>
+    <columns>OCF_Temperature__c</columns>
+    <columns>OCF_Enable_Tools__c</columns>
     <columns>LAST_UPDATE</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>Is_Active__c</field>
+        <field>OCF_Is_Active__c</field>
         <operation>equals</operation>
         <value>1</value>
     </filters>

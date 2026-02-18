@@ -5,7 +5,8 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>OCF_OpenRouter API Key</shortDescription>
-        <value>YOUR-API-KEY</value>
+        <value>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</value>
+        <!-- <value>YOUR-API-KEY</value> -->
     </labels>
     <labels>
         <fullName>OCF_OpenRouter_API_Endpoint</fullName>

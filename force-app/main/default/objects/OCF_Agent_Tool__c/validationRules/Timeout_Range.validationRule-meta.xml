@@ -3,7 +3,7 @@
     <fullName>Timeout_Range</fullName>
     <active>true</active>
     <description>Ensure timeout is between 1 and 120 seconds</description>
-    <errorConditionFormula>AND(NOT(ISBLANK(Timeout_Seconds__c)), OR(Timeout_Seconds__c &lt; 1, Timeout_Seconds__c &gt; 120))</errorConditionFormula>
-    <errorDisplayField>Timeout_Seconds__c</errorDisplayField>
+    <errorConditionFormula>AND(NOT(ISBLANK(OCF_Timeout_Seconds__c)), OR(OCF_Timeout_Seconds__c &lt; 1, OCF_Timeout_Seconds__c &gt; 120))</errorConditionFormula>
+    <errorDisplayField>OCF_Timeout_Seconds__c</errorDisplayField>
     <errorMessage>Timeout must be between 1 and 120 seconds</errorMessage>
 </ValidationRule>

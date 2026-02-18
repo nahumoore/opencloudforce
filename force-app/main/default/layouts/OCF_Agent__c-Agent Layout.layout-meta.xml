@@ -12,17 +12,17 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Required</behavior>
-                <field>OpenRouter_Model__c</field>
+                <field>OCF_OpenRouter_Model__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Is_Active__c</field>
+                <field>OCF_Is_Active__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Enable_Tools__c</field>
+                <field>OCF_Enable_Tools__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -35,11 +35,11 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Custom_Instructions__c</field>
+                <field>OCF_Custom_Instructions__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Description__c</field>
+                <field>OCF_Description__c</field>
             </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
@@ -52,29 +52,29 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Temperature__c</field>
+                <field>OCF_Temperature__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Top_P__c</field>
+                <field>OCF_Top_P__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Frequency_Penalty__c</field>
+                <field>OCF_Frequency_Penalty__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Max_Tokens__c</field>
+                <field>OCF_Max_Tokens__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Max_Conversation_Turns__c</field>
+                <field>OCF_Max_Conversation_Turns__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Presence_Penalty__c</field>
+                <field>OCF_Presence_Penalty__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -87,7 +87,7 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>External_ID__c</field>
+                <field>OCF_External_ID__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
@@ -114,9 +114,9 @@
     </layoutSections>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>Tool_Name__c</fields>
-        <fields>Action_Type__c</fields>
-        <fields>Is_Active__c</fields>
+        <fields>OCF_Tool_Name__c</fields>
+        <fields>OCF_Action_Type__c</fields>
+        <fields>OCF_Is_Active__c</fields>
         <relatedList>OCF_Agent_Tool__c.OCF_Agent__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>

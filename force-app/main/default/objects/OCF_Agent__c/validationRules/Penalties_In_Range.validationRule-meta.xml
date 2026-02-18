@@ -4,8 +4,8 @@
     <active>true</active>
     <description>Ensure penalty values are between -2.0 and 2.0</description>
     <errorConditionFormula>OR(
-    AND(NOT(ISBLANK(Frequency_Penalty__c)), OR(Frequency_Penalty__c &lt; -2, Frequency_Penalty__c &gt; 2)),
-    AND(NOT(ISBLANK(Presence_Penalty__c)), OR(Presence_Penalty__c &lt; -2, Presence_Penalty__c &gt; 2))
+    AND(NOT(ISBLANK(OCF_Frequency_Penalty__c)), OR(OCF_Frequency_Penalty__c &lt; -2, OCF_Frequency_Penalty__c &gt; 2)),
+    AND(NOT(ISBLANK(OCF_Presence_Penalty__c)), OR(OCF_Presence_Penalty__c &lt; -2, OCF_Presence_Penalty__c &gt; 2))
 )</errorConditionFormula>
     <errorMessage>Penalty values must be between -2.0 and 2.0</errorMessage>
 </ValidationRule>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Grants access to AI Agent Hub application, custom objects, fields, and Apex classes</description>
+    <description>Grants access to OCF Agent Studio application, custom objects, fields, and Apex classes</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>AI Agent User</label>
 
     <!-- Application Access -->
     <applicationVisibilities>
-        <application>OCF_AI_Agent_Hub</application>
+        <application>OCF_Agent_Studio</application>
         <visible>true</visible>
     </applicationVisibilities>
 
@@ -50,94 +50,94 @@
 
     <!-- Field Permissions - OCF_Agent__c -->
     <fieldPermissions>
-        <field>OCF_Agent__c.Description__c</field>
+        <field>OCF_Agent__c.OCF_Description__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Custom_Instructions__c</field>
+        <field>OCF_Agent__c.OCF_Custom_Instructions__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Temperature__c</field>
+        <field>OCF_Agent__c.OCF_Temperature__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Max_Tokens__c</field>
+        <field>OCF_Agent__c.OCF_Max_Tokens__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Top_P__c</field>
+        <field>OCF_Agent__c.OCF_Top_P__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Frequency_Penalty__c</field>
+        <field>OCF_Agent__c.OCF_Frequency_Penalty__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Presence_Penalty__c</field>
+        <field>OCF_Agent__c.OCF_Presence_Penalty__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Is_Active__c</field>
+        <field>OCF_Agent__c.OCF_Is_Active__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Enable_Tools__c</field>
+        <field>OCF_Agent__c.OCF_Enable_Tools__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.Max_Conversation_Turns__c</field>
+        <field>OCF_Agent__c.OCF_Max_Conversation_Turns__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent__c.External_ID__c</field>
+        <field>OCF_Agent__c.OCF_External_ID__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
 
     <!-- Field Permissions - OCF_Agent_Tool__c -->
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Description__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Description__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Parameters_Schema__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Parameters_Schema__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Return_Schema__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Return_Schema__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Is_Active__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Is_Active__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Requires_Confirmation__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Requires_Confirmation__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.Timeout_Seconds__c</field>
+        <field>OCF_Agent_Tool__c.OCF_Timeout_Seconds__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
-        <field>OCF_Agent_Tool__c.External_ID__c</field>
+        <field>OCF_Agent_Tool__c.OCF_External_ID__c</field>
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>

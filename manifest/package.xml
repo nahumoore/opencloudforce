@@ -2,12 +2,12 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <!-- Lightning Web Components -->
     <types>
-        <members>OCF_agentCard</members>
-        <members>OCF_agentHub</members>
-        <members>OCF_agentToolSchemaEditor</members>
-        <members>OCF_aiAgentChat</members>
-        <members>OCF_aiChatMessage</members>
-        <members>OCF_aiToolExecution</members>
+        <members>ocfAgentCard</members>
+        <members>ocfAgentHub</members>
+        <members>ocfAgentToolSchemaEditor</members>
+        <members>ocfAiAgentChat</members>
+        <members>ocfAiChatMessage</members>
+        <members>ocfAiToolExecution</members>
         <name>LightningComponentBundle</name>
     </types>
 
@@ -72,7 +72,7 @@
 
     <!-- Custom Applications -->
     <types>
-        <members>OCF_AI_Agent_Hub</members>
+        <members>OCF_Agent_Studio</members>
         <name>CustomApplication</name>
     </types>
 

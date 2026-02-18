@@ -2,15 +2,15 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Active_Tools</fullName>
     <columns>NAME</columns>
-    <columns>Tool_Name__c</columns>
+    <columns>OCF_Tool_Name__c</columns>
     <columns>OCF_Agent__c</columns>
-    <columns>Action_Type__c</columns>
-    <columns>Description__c</columns>
-    <columns>Requires_Confirmation__c</columns>
+    <columns>OCF_Action_Type__c</columns>
+    <columns>OCF_Description__c</columns>
+    <columns>OCF_Requires_Confirmation__c</columns>
     <columns>LAST_UPDATE</columns>
     <filterScope>Everything</filterScope>
     <filters>
-        <field>Is_Active__c</field>
+        <field>OCF_Is_Active__c</field>
         <operation>equals</operation>
         <value>1</value>
     </filters>

@@ -2,10 +2,10 @@
 <ListView xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>All_Tools</fullName>
     <columns>NAME</columns>
-    <columns>Tool_Name__c</columns>
+    <columns>OCF_Tool_Name__c</columns>
     <columns>OCF_Agent__c</columns>
-    <columns>Action_Type__c</columns>
-    <columns>Is_Active__c</columns>
+    <columns>OCF_Action_Type__c</columns>
+    <columns>OCF_Is_Active__c</columns>
     <columns>LAST_UPDATE</columns>
     <filterScope>Everything</filterScope>
     <label>All Tools</label>

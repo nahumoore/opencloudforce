@@ -3,7 +3,7 @@
     <fullName>Temperature_Range</fullName>
     <active>true</active>
     <description>Ensure Temperature value is between 0.0 and 2.0</description>
-    <errorConditionFormula>AND(NOT(ISBLANK(Temperature__c)), OR(Temperature__c &lt; 0, Temperature__c &gt; 2))</errorConditionFormula>
-    <errorDisplayField>Temperature__c</errorDisplayField>
+    <errorConditionFormula>AND(NOT(ISBLANK(OCF_Temperature__c)), OR(OCF_Temperature__c &lt; 0, OCF_Temperature__c &gt; 2))</errorConditionFormula>
+    <errorDisplayField>OCF_Temperature__c</errorDisplayField>
     <errorMessage>Temperature must be between 0.0 and 2.0</errorMessage>
 </ValidationRule>

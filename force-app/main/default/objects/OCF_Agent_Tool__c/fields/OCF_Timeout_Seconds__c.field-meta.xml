@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OCF_Timeout_Seconds__c</fullName>
+    <defaultValue>30</defaultValue>
+    <description>Maximum execution time in seconds</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Maximum time allowed for tool execution. Default: 30 seconds. Max: 120 seconds for external callouts.</inlineHelpText>
+    <label>Timeout (Seconds)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
