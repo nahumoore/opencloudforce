@@ -17,6 +17,7 @@
         <members>OCF_AgentToolCallable</members>
         <members>OCF_AgentToolExecutor</members>
         <members>OCF_AIQueryRecords</members>
+        <members>OCF_AIUpdateRecords</members>
         <name>ApexClass</name>
     </types>
 
